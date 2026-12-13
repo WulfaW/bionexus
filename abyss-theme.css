@@ -1,0 +1,112 @@
+/* ABYSS — Tailwind CSS v4, dark-first scientific workspace */
+@import "tailwindcss";
+
+@theme {
+  /* Foundation */
+  --color-background-recessed: #071219;
+  --color-background: #0B1821;
+  --color-sidebar: #0E202A;
+  --color-surface: #122530;
+  --color-surface-elevated: #192F3C;
+  --color-surface-hover: #203B49;
+  --color-surface-selected: #173E50;
+  --color-border: #304A59;
+  --color-border-strong: #5C7D8C;
+
+  /* Typography */
+  --color-foreground: #E4F0F4;
+  --color-text-secondary: #B1C5CE;
+  --color-text-muted: #8AA4B0;
+  --color-text-disabled: #647E8A;
+
+  /* Brand and interactions */
+  --color-primary: #79D5F3;
+  --color-primary-hover: #A5E7FA;
+  --color-primary-pressed: #4EB8DE;
+  --color-primary-foreground: #09212C;
+  --color-link: #8ACDF9;
+  --color-focus: #79D5F3;
+
+  /* Biological entities */
+  --color-dna: #5DD8B5;
+  --color-rna: #A4B9FF;
+  --color-protein: #C4A7F5;
+  --color-literature: #F0CB85;
+  --color-variant: #F0A5CA;
+  --color-pathway: #A5D48A;
+  --color-dna-surface: #143832;
+  --color-rna-surface: #222F48;
+  --color-protein-surface: #302943;
+  --color-literature-surface: #382F24;
+  --color-variant-surface: #39283A;
+  --color-pathway-surface: #28382A;
+
+  /* Status */
+  --color-success: #73D6A0;
+  --color-warning: #F2BF70;
+  --color-error: #FF9C9C;
+  --color-info: #8ACDF9;
+  --color-success-surface: #17392F;
+  --color-warning-surface: #392E20;
+  --color-error-surface: #3C242D;
+  --color-info-surface: #163446;
+
+  /* Nucleotides (custom, not a standard) */
+  --color-base-a: #75D6A1;
+  --color-base-c: #80BCF4;
+  --color-base-g: #F0CA77;
+  --color-base-t: #F29AA3;
+  --color-base-u: #C3A4EF;
+  --color-base-n: #8AA4B0;
+
+  /* Layout, typography, elevation */
+  --font-sans: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-dialog: 14px;
+  --shadow-panel: 0 8px 24px rgb(0 0 0 / 0.18);
+  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.4);
+}
+
+/* shadcn/ui semantic aliases */
+@theme inline {
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-surface-elevated);
+  --color-popover-foreground: var(--color-foreground);
+  --color-secondary: var(--color-surface-hover);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-muted: var(--color-surface-elevated);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-accent: var(--color-surface-selected);
+  --color-accent-foreground: var(--color-primary);
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: var(--color-primary-foreground);
+  --color-input: var(--color-border-strong);
+  --color-ring: var(--color-focus);
+  --color-sidebar-foreground: var(--color-foreground);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: var(--color-primary-foreground);
+  --color-sidebar-accent: var(--color-surface-selected);
+  --color-sidebar-accent-foreground: var(--color-primary);
+  --color-sidebar-border: var(--color-border);
+  --color-sidebar-ring: var(--color-focus);
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
